@@ -67,6 +67,33 @@ dw() {
 }
 
 #
+# https://formulae.brew.sh/formula/jpegoptim
+#
+
+# With no arguments, optimizes JPEGs under the current directory recursively.
+# With arguments, passes them to jpegoptim as they are.
+jo() {
+  setopt local_options extended_glob
+  (( $# )) || set -- (#i)**/*.(jpg|jpeg)(N)
+  (( $# )) || return 0
+  jpegoptim --all-progressive --strip-all --totals "$@"
+}
+
+#
+# https://formulae.brew.sh/formula/oxipng
+#
+
+# Keep this as a function, not an alias. Zsh expands aliases when a function is defined, not when it runs,
+# so functions in profiles sourced earlier (e.g., asc in android.profile) would fail with "command not found: op".
+#
+# With no arguments, optimizes PNGs under the current directory recursively.
+# With arguments, passes them to oxipng as they are.
+op() {
+  (( $# )) || set -- --recursive .
+  oxipng --opt max --strip all --alpha "$@"
+}
+
+#
 # Misc functions
 #
 

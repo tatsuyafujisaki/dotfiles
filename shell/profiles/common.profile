@@ -79,39 +79,11 @@ alias gdeps="./gradlew app:dependencies | sed -nE '/---/!d; /[0-9]/!d; /\([cn*]\
 alias my_bulk_delete_github_actions_history='gh run list --limit 1000 --json databaseId --jq ".[].databaseId" | xargs --max-args 1 --max-procs 10 gh run delete'
 
 #
-# https://formulae.brew.sh/formula/jpegoptim
-#
-
-# With no arguments, optimizes JPEGs under the current directory recursively.
-# With arguments, passes them to jpegoptim as they are.
-jo() {
-  setopt local_options extended_glob
-  (( $# )) || set -- (#i)**/*.(jpg|jpeg)(N)
-  (( $# )) || return 0
-  jpegoptim --all-progressive --strip-all --totals "$@"
-}
-
-#
-# https://formulae.brew.sh/formula/oxipng
+# Images
 #
 
 alias ch='magick *.png -gravity center +append combined.png && op combined.png' # stands for "combines horizontally"
 alias cv='magick *.png -gravity center -append combined.png && op combined.png' # stands for "combines vertically"
-# Keep this as a function, not an alias. Zsh expands aliases when a function is defined, not when it runs.
-# Profiles are sourced alphabetically, so functions in earlier profiles (e.g., asc in android.profile)
-# would fail with "command not found: op" if this were an alias.
-#
-# With no arguments, optimizes PNGs under the current directory recursively.
-# With arguments, passes them to oxipng as they are.
-op() {
-  (( $# )) || set -- --recursive .
-  oxipng --opt max --strip all --alpha "$@"
-}
-
-#
-# about images other than jpegoptim and oxipng
-#
-
 alias delmedia='(cd ~/Desktop && rm -f *.{gif,jpeg,jpg,mp4,png,svg,webm,webp} .DS_Store 2>/dev/null)'
 alias get_image_info='sips -g all'
 
