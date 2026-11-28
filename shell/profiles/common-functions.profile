@@ -217,7 +217,8 @@ mkdircd() {
 }
 
 my_ai() {
-  local query=$(pbpaste)
+  # Percent-encodes the whole clipboard, including inner newlines, so characters such as &, #, and ? stay in the query.
+  local query=$(pbpaste | jq --raw-input --raw-output --slurp 'sub("\n+$"; "") | @uri')
   local urls=(
     "https://chatgpt.com/?q=$query"
     "https://claude.ai/?q=$query"
