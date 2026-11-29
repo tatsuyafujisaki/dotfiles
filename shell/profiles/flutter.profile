@@ -58,6 +58,10 @@ ff() {
   fvm flutter pub get &&
   (! grep --quiet "build_runner:" pubspec.yaml || fvm dart run build_runner build) &&
   fvm dart fix --apply &&
-  fvm dart format . &&
+  # Format only the Dart files that Git does not ignore, because
+  # `dart format .` also formats third-party sources in build/ and fails on
+  # the ones that it cannot parse.
+  git ls-files -z --cached --others --exclude-standard -- '*.dart' |
+    xargs -0 fvm dart format &&
   fvm flutter analyze
 }
