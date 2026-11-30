@@ -53,7 +53,7 @@ my_fvm_use() {
 # Miscellaneous
 #
 
-ff() {
+my_flutter() {
   rm -f pubspec.lock ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved &&
   fvm flutter pub get &&
   (! grep --quiet "build_runner:" pubspec.yaml || fvm dart run build_runner build) &&
