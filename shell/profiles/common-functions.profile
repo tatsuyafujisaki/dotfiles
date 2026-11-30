@@ -230,31 +230,35 @@ my_ai() {
   open "${urls[@]}"
 }
 
+# With no arguments, converts every MP4 and MOV under the current directory recursively.
+# With arguments, converts the given files.
 my_ffmpeg() {
-  if [[ ! -f "$1" ]]
-  then
-    echo "Usage: $0 <video>"
-    return 1
-  fi
+  setopt local_options extended_glob
+  (( $# )) || set -- (#i)**/*.(mp4|mov)(N)
 
-  local output="${1%.*}.mp4"
-  local temp="$(mktemp --dry-run).mp4"
-  if ffmpeg -i "$1" "$temp"
-  then
-    [[ "$1" != "$output" ]] && rm -f "$1"
-    mv "$temp" "$output"
-    return 0
-  else
-    rm -f "$temp"
-    return 1
-  fi
-}
-
-my_ffmpeg_desktop() {
-  for file in ~/Desktop/*.{mov,mp4,MOV,MP4}(N)
+  local file output temp exit_status=0
+  for file in "$@"
   do
-    my_ffmpeg "$file"
+    if [[ ! -f "$file" ]]
+    then
+      echo "$0: $file: No such file" >&2
+      exit_status=1
+      continue
+    fi
+
+    output="${file:r}.mp4"
+    temp="$(mktemp --dry-run).mp4"
+    if ffmpeg -i "$file" "$temp"
+    then
+      [[ "$file" != "$output" ]] && rm -f "$file"
+      mv "$temp" "$output"
+    else
+      rm -f "$temp"
+      exit_status=1
+    fi
   done
+
+  return $exit_status
 }
 
 my_find() {
