@@ -26,6 +26,7 @@
       - version
     - Use `"latest"` for all package versions.
     - Set `"private": true`.
+  - In `package.json` and `tsconfig.json`:
     - Sort all keys in alphabetical order.
   - Do not use [tsx](https://www.npmjs.com/package/tsx).
   - Require Node.js 23.6 or later, and execute TypeScript files natively (e.g., `node foo.ts`).
