@@ -11,7 +11,7 @@ pl() {
     (cd ~/Desktop && plutil -convert xml1 -e plist -- *.json && rm -f *.json)
   fi
   cp ~/Desktop/*.plist /Users/Shared/
-  open x-apple.systempreferences:com.apple.Keyboard-Settings.extension?TextReplacements
+  "$DOTFILES_DIR/mac-commands/settings-keyboard/text-replacements.command"
 }
 
 #
