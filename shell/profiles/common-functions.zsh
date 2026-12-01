@@ -84,7 +84,7 @@ jo() {
 #
 
 # Keep this as a function, not an alias. Zsh expands aliases when a function is defined, not when it runs,
-# so functions in profiles sourced earlier (e.g., asc in android.profile) would fail with "command not found: op".
+# so functions in profiles sourced earlier (e.g., asc in android.zsh) would fail with "command not found: op".
 #
 # With no arguments, optimizes PNGs under the current directory recursively.
 # With arguments, passes them to oxipng as they are.

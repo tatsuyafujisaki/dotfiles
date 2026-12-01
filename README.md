@@ -15,5 +15,5 @@ ln -f -s "$PWD/shell/.zshrc" "$HOME/.zshrc"
 
 The following files need no deployment:
 
-- `shell/profiles/*.profile`: `.zshrc` sources them.
+- `shell/profiles/*.zsh`: `.zshrc` sources them.
 - `antigravity/cli/settings.json`: see [antigravity/README.md](antigravity/README.md).

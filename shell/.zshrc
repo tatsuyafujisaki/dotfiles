@@ -22,4 +22,4 @@ SAVEHIST=0
 
 # Source profiles
 DOTFILES_DIR="${DOTFILES_DIR:-${${(%):-%N}:A:h:h}}"
-for f ($DOTFILES_DIR/shell/profiles/*.profile(N) ${DOTFILES_DIR:h}/private/private.profile(N)) source $f
+for f ($DOTFILES_DIR/shell/profiles/*.zsh(N) ${DOTFILES_DIR:h}/private/private.profile(N)) source $f
