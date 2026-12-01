@@ -268,17 +268,6 @@ my_find() {
   find . -iname "*$1*" 2>/dev/null
 }
 
-my_git_pull_all() {
-  pushd ~/Documents/GitHub
-  for dir in */
-  do
-    pushd "$dir"
-    gg # is a function defined in this file.
-    popd
-  done
-  popd
-}
-
 my_open_port() {
   if [[ $# -lt 1 ]]
   then
@@ -298,8 +287,6 @@ up() {
   _update_node
   _update_skills
   _update_uv
-
-  my_git_pull_all
 }
 
 _update_android() {
