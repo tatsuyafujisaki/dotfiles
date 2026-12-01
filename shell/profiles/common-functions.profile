@@ -103,9 +103,6 @@ clean() {
   # Deletes Chrome RLZ.
   rm -fr "$HOME/Library/Application Support/Google/RLZ"
 
-  # Delete the prompt history for the Cursor editor.
-  rm -fr "$HOME/Library/Application Support/Cursor/User/workspaceStorage"
-
   # Deletes folders and files for Android development.
   find ~/.android/avd -type f -name 'cache.img*' -delete
   rm -f ~/.android/*.lock
