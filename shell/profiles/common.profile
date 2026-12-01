@@ -32,7 +32,7 @@ alias agy='agy --settings "$DOTFILES_DIR/antigravity/cli/settings.json"'
 
 alias ast='antigravity-ide ~/Documents/GitHub/apps-script-toolkit'
 alias df='antigravity-ide "$DOTFILES_DIR"'
-alias ele='antigravity-ide ~/Documents/GitHub/echonet-lite-emulator'
+alias elr='antigravity-ide ~/Documents/GitHub/echonet-lite-resources'
 alias sc='antigravity-ide ~/Documents/GitHub/sc-study'
 
 #
