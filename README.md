@@ -5,6 +5,7 @@
 From the repository root:
 
 ```shell
+mkdir -p "$HOME/.claude" "$HOME/.gemini" "$HOME/Library/Application Support/Antigravity IDE/User"
 ln -f -s "$PWD/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 ln -f -s "$PWD/agents/AGENTS.md" "$HOME/.gemini/GEMINI.md"
 ln -f -s "$PWD/antigravity/ide/settings.json" "$HOME/Library/Application Support/Antigravity IDE/User/settings.json"
