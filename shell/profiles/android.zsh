@@ -85,7 +85,7 @@ my_adb_emu_geo_fix() {
     echo "Usage: $0 <longitude> <latitude>"
     return 1
   fi
-  adb emu geo fix ${1} ${2}
+  adb emu geo fix "$1" "$2"
 }
 
 my_adb_pull_camera_image_or_video() {
@@ -94,7 +94,7 @@ my_adb_pull_camera_image_or_video() {
     echo "Usage: $0 <image or video>"
     return 1
   fi
-  adb pull /storage/emulated/0/DCIM/Camera/${1} ~/Desktop
+  adb pull "/storage/emulated/0/DCIM/Camera/$1" ~/Desktop
 }
 
 #

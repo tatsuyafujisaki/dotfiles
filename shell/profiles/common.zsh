@@ -62,10 +62,10 @@ alias paths='print -l $path'
 # https://gradle.org
 #
 
-alias glaf="./gradlew :app:lintFix" # targets only the app project.
-alias glf="./gradlew lintFix" # targets all projects except the root project because the root project doesn't support the lint-related feature.
-alias glint="./gradlew lint --rerun-tasks" # targets all projects except the root project because the root project lacks the lint feature.
-alias galint="./gradlew :app:lint --rerun-tasks" # targets only the app project.
+alias glaf='./gradlew :app:lintFix' # targets only the app project.
+alias glf='./gradlew lintFix' # targets all projects except the root project because the root project doesn't support the lint-related feature.
+alias glint='./gradlew lint --rerun-tasks' # targets all projects except the root project because the root project lacks the lint feature.
+alias galint='./gradlew :app:lint --rerun-tasks' # targets only the app project.
 
 # Ideally, only the line with the largest version would be kept when there are multiple lines for different versions of the same library, but this is difficult. This is because, when comparing versions in text, 1.2 is considered larger than 1.10.
 alias gdeps="./gradlew app:dependencies | sed -nE '/---/!d; /[0-9]/!d; /\([cn*]\)\$/d; s/^[^[:alpha:]]*//; s/(.*):[0-9.]+ -> ([0-9.]+)\$/\1:\2/; p' | sort --unique"
