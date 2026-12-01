@@ -10,6 +10,8 @@ export PROMPT_EOL_MARK=''
 typeset -U path PATH
 
 # Completion
+# Docker Desktop > Settings > Configure shell completions installs completions here.
+fpath=("$HOME/.docker/completions"(N-/) $fpath)
 autoload -Uz compinit && compinit -u
 zstyle ':completion:*' matcher-list 'm:{[:lower:]}={[:upper:]}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
 
@@ -21,8 +23,3 @@ SAVEHIST=0
 # Source profiles
 DOTFILES_DIR="${DOTFILES_DIR:-${${(%):-%N}:A:h:h}}"
 for f ($DOTFILES_DIR/shell/profiles/*.profile(N) ${DOTFILES_DIR:h}/private/private.profile(N)) source $f
-
-# The following lines have been added by Docker Desktop > Settings > Configure shell completions > Install
-fpath=(/Users/tatsuyafujisaki/.docker/completions $fpath)
-autoload -Uz compinit
-(( ${+_comps[docker]} )) || compinit
