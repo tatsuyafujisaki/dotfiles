@@ -1,2 +1,2 @@
 #!/bin/zsh
-pbpaste | sed -e 's/ //g' -e 's/　//g' | pbcopy
+pbpaste | sed -E 's/ |　//g' | pbcopy

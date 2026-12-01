@@ -1,2 +1,2 @@
 #!/bin/zsh
-pbpaste | tr -d "\"" | pbcopy
+pbpaste | tr -d '"' | pbcopy
