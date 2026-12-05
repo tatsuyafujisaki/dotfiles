@@ -1,4 +1,5 @@
 - Follow the [Google Developer Documentation Style Guide](https://developers.google.com/style).
+- Use long option names instead of short ones when supported by the installed command.
 - For Flutter repositories:
   - After upgrading the Flutter or Dart SDK, run `fvm dart migrate --apply` on a clean working tree.
   - After making any changes, run `fvm dart fix --apply && git ls-files -z --cached --others --exclude-standard -- '*.dart' | xargs -0 fvm dart format && fvm flutter analyze && test ! -s lib/l10n/untranslated.txt` and fix all issues.
