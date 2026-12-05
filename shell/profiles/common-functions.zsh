@@ -284,6 +284,7 @@ up() {
   _update_brew
   _update_flutter
   _update_gcloud
+  _update_gitignore
   _update_node
   _update_skills
   _update_uv
@@ -322,6 +323,17 @@ _update_flutter() {
 _update_gcloud() {
   # https://cloud.google.com/cli
   gcloud components update --quiet
+}
+
+# Regenerates the global gitignore from the latest templates, followed by ~/.config/git/ignore.custom if it exists.
+# Add your own patterns to ignore.custom, because this function replaces ~/.config/git/ignore.
+# https://github.com/github/gitignore/tree/main/Global
+_update_gitignore() {
+  mkdir -p ~/.config/git
+  {
+    curl --fail --silent --show-error "https://raw.githubusercontent.com/github/gitignore/main/Global/{JetBrains,macOS,Xcode}.gitignore"
+    cat ~/.config/git/ignore.custom 2>/dev/null
+  } > ~/.config/git/ignore
 }
 
 _update_node() {
