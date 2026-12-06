@@ -151,7 +151,6 @@ clean() {
       .bash_history
       .CFUserTextEncoding
       .viminfo
-      .zcompdump
       .zsh_history
     )
     rm -f "${files[@]}"

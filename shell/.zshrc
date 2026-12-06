@@ -1,6 +1,6 @@
 # Prompt & Git Information
-autoload -Uz vcs_info
-precmd() { vcs_info }
+autoload -Uz add-zsh-hook vcs_info
+add-zsh-hook precmd vcs_info
 zstyle ':vcs_info:git:*' formats '%F{yellow}(%b)%f '
 PS1=$'%B%F{green}%~%f%b ${vcs_info_msg_0_}\n%(?.%F{green}.%F{red})$%f '
 
@@ -12,7 +12,8 @@ typeset -U path PATH
 # Completion
 # Docker Desktop > Settings > Configure shell completions installs completions here.
 fpath=("$HOME/.docker/completions"(N-/) $fpath)
-autoload -Uz compinit && compinit -u
+mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+autoload -Uz compinit && compinit -u -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
 zstyle ':completion:*' matcher-list 'm:{[:lower:]}={[:upper:]}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
 
 # Prevents creation of the .zsh_history file.

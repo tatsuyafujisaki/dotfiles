@@ -3,4 +3,4 @@
 export SHELL_SESSIONS_DISABLE=1
 
 # Initializes Homebrew environment
-eval "$(/opt/homebrew/bin/brew shellenv)"
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
