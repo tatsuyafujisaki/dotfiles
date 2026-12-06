@@ -1,4 +1,5 @@
 path=(
+  "$HOME/Documents/GitHub/flutter/bin"(N-/)
   # Adds executables such as "flutterfire", which is installed via "dart pub global activate <package_name>".
   # https://firebase.google.com/docs/flutter/setup
   "$HOME/.pub-cache/bin"(N-/)
