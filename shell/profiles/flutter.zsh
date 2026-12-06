@@ -62,6 +62,6 @@ my_flutter() {
   # `dart format .` also formats third-party sources in build/ and fails on
   # the ones that it cannot parse.
   git ls-files -z --cached --others --exclude-standard -- '*.dart' |
-    xargs -0 fvm dart format &&
+    xargs --null fvm dart format &&
   fvm flutter analyze
 }

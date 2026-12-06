@@ -52,7 +52,7 @@ alias ghrl='gh release list'
 alias ghrv='gh repo view --web'
 
 # https://man.freebsd.org/cgi/man.cgi?query=grep
-alias mygrep='grep --ignore-case --line-number --recursive -I --exclude-dir .git'
+alias mygrep='grep --ignore-case --line-number --recursive --binary-files=without-match --exclude-dir .git'
 
 # https://man.freebsd.org/cgi/man.cgi?query=pkill
 alias p='pkill -f gradle'
@@ -85,7 +85,7 @@ alias my_bulk_delete_github_actions_history='gh run list --limit 1000 --json dat
 alias ch='magick *.png -gravity center +append combined.png && op combined.png' # stands for "combines horizontally"
 alias cv='magick *.png -gravity center -append combined.png && op combined.png' # stands for "combines vertically"
 alias delmedia='(cd ~/Desktop && rm -f *.{gif,jpeg,jpg,mp4,png,svg,webm,webp} .DS_Store 2>/dev/null)'
-alias get_image_info='sips -g all'
+alias get_image_info='sips --getProperty all'
 
 #
 # Miscellaneous aliases

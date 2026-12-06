@@ -17,8 +17,8 @@ gg() {
   else
     git switch develop || git switch main || git switch master
   fi &&
-  { git branch | grep --invert-match \* | xargs --no-run-if-empty git branch -D || true; } &&
-  git clean -d --force &&
+  { git branch | grep --invert-match \* | xargs --no-run-if-empty git branch --delete --force || true; } &&
+  git clean --force -d &&
   git reset --hard &&
   git pull --all --rebase --recurse-submodules &&
   git submodule update --force --init --recursive --remote &&
@@ -339,7 +339,7 @@ _update_node() {
   # https://github.com/Schniz/fnm
   fnm install --lts --use &&
     fnm default lts-latest &&
-    fnm list | awk '$2 ~ /^v[0-9]/ && !/default/ {print $2}' | xargs --no-run-if-empty -n 1 fnm uninstall
+    fnm list | awk '$2 ~ /^v[0-9]/ && !/default/ {print $2}' | xargs --no-run-if-empty --max-args=1 fnm uninstall
   # https://docs.npmjs.com/cli/commands/npm-install
   npm install --global @google/clasp@latest firebase-tools@latest
 }

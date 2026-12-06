@@ -23,7 +23,7 @@ alias simulators='xcrun simctl list devices'
 # stands for "ios screen capture"
 isc() {
   local file="$HOME/Desktop/$(date +"%Y-%m-%d_%H-%M-%S").png"
-  local device_id="${1:-$(xcrun devicectl list devices --columns Identifier --hide-default-columns --hide-headers --filter 'Reality = "physical"' 2>/dev/null | awk '{print $1}' | head -n 1)}"
+  local device_id="${1:-$(xcrun devicectl list devices --columns Identifier --hide-default-columns --hide-headers --filter 'Reality = "physical"' 2>/dev/null | awk '{print $1}' | head --lines=1)}"
 
   if [[ -n "$device_id" ]]
   then

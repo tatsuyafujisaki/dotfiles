@@ -1,7 +1,7 @@
 [advice]
     skippedCherryPicks = false
 [alias]
-    cam = commit --all --amend --no-verify -m
+    cam = commit --all --amend --no-verify --message
     can = !git add --all && git commit --amend --no-edit
     cge = config edit --global # opens ~/.gitconfig
     cgl = config list --global # lists all the variables in ~/.gitconfig
