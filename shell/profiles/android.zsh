@@ -116,27 +116,21 @@ alias sr='adb shell screenrecord /sdcard/screenrecord.mp4' # https://developer.a
 
 # stands for "adb pull".
 adbp() {
-  (
-    cd ~/Desktop
-    local file="$(date +"%Y-%m-%d_%H-%M-%S").mp4"
-    if adb pull /sdcard/screenrecord.mp4 "$file"
-    then
-      adb shell rm /sdcard/screenrecord.mp4
-      my_ffmpeg "$file"
-      open "$file"
-    fi
-  )
+  local file="$HOME/Desktop/$(date +"%Y-%m-%d_%H-%M-%S").mp4"
+  if adb pull /sdcard/screenrecord.mp4 "$file"
+  then
+    adb shell rm /sdcard/screenrecord.mp4
+    my_ffmpeg "$file"
+    open "$file"
+  fi
 }
 
 # stands for "android screen capture"
 asc() {
-  (
-    cd ~/Desktop
-    local file="$(date +"%Y-%m-%d_%H-%M-%S").png"
-    if android screen capture --output "$file"
-    then
-      op "$file"
-      open "$file"
-    fi
-  )
+  local file="$HOME/Desktop/$(date +"%Y-%m-%d_%H-%M-%S").png"
+  if android screen capture --output "$file"
+  then
+    op "$file"
+    open "$file"
+  fi
 }

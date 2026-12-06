@@ -37,23 +37,17 @@ isc() {
 }
 
 xcss() {
-  (
-    cd ~/Desktop
-    local file="$(date +"%Y-%m-%d_%H-%M-%S").png"
-    xcrun simctl screenshot booted "$file"
-    op "$file"
-    open "$file"
-  )
+  local file="$HOME/Desktop/$(date +"%Y-%m-%d_%H-%M-%S").png"
+  xcrun simctl screenshot booted "$file"
+  op "$file"
+  open "$file"
 }
 
 xcrv() {
-  (
-    cd ~/Desktop
-    local file="$(date +"%Y-%m-%d_%H-%M-%S").mp4"
-    xcrun simctl io booted recordVideo "$file"
-    my_ffmpeg "$file"
-    open "$file"
-  )
+  local file="$HOME/Desktop/$(date +"%Y-%m-%d_%H-%M-%S").mp4"
+  xcrun simctl io booted recordVideo "$file"
+  my_ffmpeg "$file"
+  open "$file"
 }
 
 #
