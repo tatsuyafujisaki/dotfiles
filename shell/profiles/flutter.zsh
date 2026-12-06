@@ -2,8 +2,6 @@ path=(
   # Adds executables such as "flutterfire", which is installed via "dart pub global activate <package_name>".
   # https://firebase.google.com/docs/flutter/setup
   "$HOME/.pub-cache/bin"(N-/)
-  # Adds "fvm" to PATH.
-  "$HOME/fvm/bin"(N-/)
   $path
 )
 
@@ -11,29 +9,29 @@ path=(
 # https://dart.dev/tools/dart-tool
 #
 
-alias dfa='fvm dart fix --apply'
-alias dfd='fvm dart format .'
-alias drbrb='fvm dart run build_runner build'
-alias drbrw='fvm dart run build_runner watch'
+alias dfa='dart fix --apply'
+alias dfd='dart format .'
+alias drbrb='dart run build_runner build'
+alias drbrw='dart run build_runner watch'
 
 #
 # https://docs.flutter.dev/reference/flutter-cli#flutter-commands
 #
 
-alias fa='fvm flutter analyze'
-alias fc='fvm flutter clean'
-alias fcp='fvm flutter create --platforms android,ios delete_me' # Useful for checking the structure of modern projects and the contents of files, especially those in the android and ios folders.
-alias fd='fvm flutter doctor'
-alias fds='fvm flutter devices'
-alias fpa='fvm flutter pub add'
-alias fpcg='fvm flutter pub cache gc --force'
-alias fpg='rm -f pubspec.lock && fvm flutter pub get'
-alias fpo='fvm flutter pub outdated'
-alias fpr='fvm flutter pub remove'
-alias fpu='fvm flutter pub upgrade --major-versions --tighten'
-alias fri='fvm flutter run --device-id'
-alias fu='flutter upgrade --force' # The command 'fvm flutter upgrade --force' generates an error from FVM because it is not intended to be used with the flutter upgrade process.
-alias fv='fvm flutter --version'
+alias fa='flutter analyze'
+alias fc='flutter clean'
+alias fcp='flutter create --platforms android,ios delete_me' # Useful for checking the structure of modern projects and the contents of files, especially those in the android and ios folders.
+alias fd='flutter doctor'
+alias fds='flutter devices'
+alias fpa='flutter pub add'
+alias fpcg='flutter pub cache gc --force'
+alias fpg='rm -f pubspec.lock && flutter pub get'
+alias fpo='flutter pub outdated'
+alias fpr='flutter pub remove'
+alias fpu='flutter pub upgrade --major-versions --tighten'
+alias fri='flutter run --device-id'
+alias fu='flutter upgrade --force'
+alias fv='flutter --version'
 
 #
 # https://developer.apple.com/xcode
@@ -42,26 +40,18 @@ alias fv='fvm flutter --version'
 alias xc='open ios/*.xcworkspace'
 
 #
-# https://fvm.app
-#
-
-my_fvm_use() {
-  fvm remove --all && fvm use "$@" && fvm flutter clean
-}
-
-#
 # Miscellaneous
 #
 
 my_flutter() {
   rm -f pubspec.lock ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved &&
-  fvm flutter pub get &&
-  (! grep --quiet "build_runner:" pubspec.yaml || fvm dart run build_runner build) &&
-  fvm dart fix --apply &&
+  flutter pub get &&
+  (! grep --quiet "build_runner:" pubspec.yaml || dart run build_runner build) &&
+  dart fix --apply &&
   # Format only the Dart files that Git does not ignore, because
   # `dart format .` also formats third-party sources in build/ and fails on
   # the ones that it cannot parse.
   git ls-files -z --cached --others --exclude-standard -- '*.dart' |
-    xargs --null fvm dart format &&
-  fvm flutter analyze
+    xargs --null dart format &&
+  flutter analyze
 }
