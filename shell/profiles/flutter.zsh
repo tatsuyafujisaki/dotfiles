@@ -31,7 +31,6 @@ alias fpo='flutter pub outdated'
 alias fpr='flutter pub remove'
 alias fpu='flutter pub upgrade --major-versions --tighten'
 alias fri='flutter run --device-id'
-alias fu='flutter upgrade --force'
 alias fv='flutter --version'
 
 #
@@ -43,6 +42,14 @@ alias xc='open ios/*.xcworkspace'
 #
 # Miscellaneous
 #
+
+fu() {
+  flutter upgrade --force || return
+  if [[ -f pubspec.yaml && -z "$(git status --porcelain 2>&1)" ]]
+  then
+    dart migrate --apply
+  fi
+}
 
 my_flutter() {
   rm -f pubspec.lock ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved &&
