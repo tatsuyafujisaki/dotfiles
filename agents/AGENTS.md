@@ -9,8 +9,8 @@
     - Physical iPhone
     - iOS Simulator
 - For Python repositories hosted at https://github.com/tatsuyafujisaki:
-  - Use [Ruff](https://pypi.org/project/ruff/).
   - Do not pin dependency versions so the latest versions are always used.
+  - Use [Ruff](https://pypi.org/project/ruff/).
   - If `README.md` is missing, create it and add the following badge at the top:
     ```markdown
     [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -28,5 +28,6 @@
     - Set `"private": true`.
   - In `package.json` and `tsconfig.json`:
     - Sort all keys in alphabetical order.
+  - Use [Biome](https://www.npmjs.com/package/@biomejs/biome) instead of [ESLint](https://www.npmjs.com/package/eslint) and [Prettier](https://www.npmjs.com/package/prettier).
   - Do not use [tsx](https://www.npmjs.com/package/tsx).
   - Require Node.js 23.6 or later, and execute TypeScript files natively (e.g., `node foo.ts`).
