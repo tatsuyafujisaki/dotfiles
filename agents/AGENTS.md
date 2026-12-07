@@ -1,6 +1,6 @@
 - Follow the [Google Developer Documentation Style Guide](https://developers.google.com/style).
 - Use long option names instead of short ones when supported by the installed command.
-- For Flutter repositories:
+- For Flutter repositories hosted at https://github.com/tatsuyafujisaki:
   - After upgrading the Flutter or Dart SDK, run `dart migrate --apply` on a clean working tree.
   - After making any changes, run `dart fix --apply && git ls-files -z --cached --others --exclude-standard -- '*.dart' | xargs --null dart format && flutter analyze && test ! -s lib/l10n/untranslated.txt` and fix all issues.
   - Unless a device is specified, take screenshots using the first available device in the following order:
