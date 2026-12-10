@@ -32,6 +32,7 @@
   - In `package.json` and `tsconfig.json`:
     - Sort all keys in alphabetical order.
   - Use [Biome](https://www.npmjs.com/package/@biomejs/biome) instead of [ESLint](https://www.npmjs.com/package/eslint) and [Prettier](https://www.npmjs.com/package/prettier).
+    - Do not define the `vcs` key in `biome.json`.
   - Do not use [tsx](https://www.npmjs.com/package/tsx).
   - Require Node.js 23.6 or later, and execute TypeScript files natively (e.g., `node foo.ts`).
   - When using Node.js, set the compiler options listed in [Type stripping](https://nodejs.org/api/typescript.html#type-stripping) in `tsconfig.json`.
