@@ -2,8 +2,6 @@
   "chat.mcp.discovery.enabled": {
     "antigravity": true
   },
-  "chat.mcp.gallery.enabled": true,
-  "chat.restoreLastPanelSession": false,
   "chat.tools.terminal.autoApprove": {
     "*": true
   },
