@@ -10,7 +10,6 @@ pl() {
   then
     (cd ~/Desktop && plutil -convert xml1 -e plist -- *.json && rm -f *.json)
   fi
-  cp ~/Desktop/*.plist /Users/Shared/
   "$DOTFILES_DIR/mac-commands/settings-keyboard/text-replacements.command"
 }
 
