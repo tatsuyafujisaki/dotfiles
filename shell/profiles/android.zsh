@@ -37,7 +37,6 @@ alias showtap='adb shell settings put system show_touches 1'
 
 alias adbl='adb shell am start -a android.settings.LOCALE_SETTINGS' # https://developer.android.com/about/versions/12/reference/common-intents-31
 alias adb3='adb shell pm list package -3 | sort' # -3 is to show only third party packages.
-alias ap='adb shell input text "$(pbpaste)"'
 alias layout='adb shell setprop debug.layout true'
 alias layou='adb shell setprop debug.layout false'
 
